@@ -6,7 +6,7 @@
 
 **Tech Stack**: Kotlin + Gradle multi-module project (24 modules, ~515 Kotlin files, ~199MB)
 - **Language**: Kotlin (version from the sykepenger Gradle plugins)
-- **Build Tool**: Gradle 9.1.0 with Kotlin DSL
+- **Build Tool**: Gradle (version from the wrapper) with Kotlin DSL
 - **Runtime**: Java 25 (JVM toolchain from `no.nav.sykepenger.kotlin`)
 - **Web Framework**: Ktor (BOM from `no.nav.sykepenger.kotlin`)
 - **Database**: PostgreSQL with Flyway migrations
@@ -105,7 +105,7 @@ helse-bakrommet/
 
 - **Framework**: JUnit (BOM from `no.nav.sykepenger.kotlin`)
 - **Database Tests**: Use Testcontainers with PostgreSQL
-- **Auth Mocking**: mock-oauth2-server (3.0.0)
+- **Auth Mocking**: mock-oauth2-server
 - **HTTP Testing**: Ktor server test host
 - **Test Fixtures**: Multiple modules provide test fixtures via `java-test-fixtures` plugin
 - **Run Tests**: `./gradlew test` (takes ~30s with cached build)

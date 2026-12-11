@@ -4,12 +4,10 @@ import no.nav.helse.bakrommet.domain.sykepenger.Dagtype
 import no.nav.helse.bakrommet.domain.sykepenger.Kilde
 import no.nav.helse.flex.sykepengesoknad.kafka.FravarDTO
 import no.nav.helse.flex.sykepengesoknad.kafka.FravarstypeDTO
-import no.nav.helse.flex.sykepengesoknad.kafka.SelvstendigNaringsdrivendeDTO
 import no.nav.helse.flex.sykepengesoknad.kafka.SoknadsperiodeDTO
 import no.nav.helse.flex.sykepengesoknad.kafka.SoknadsstatusDTO
 import no.nav.helse.flex.sykepengesoknad.kafka.SoknadstypeDTO
 import no.nav.helse.flex.sykepengesoknad.kafka.SykepengesoknadDTO
-import no.nav.helse.flex.sykepengesoknad.kafka.VentetidDTO
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -244,7 +242,6 @@ private fun lagSøknad(
     ferie: List<Pair<LocalDate, LocalDate>> = emptyList(),
     permisjon: List<Pair<LocalDate, LocalDate>> = emptyList(),
     arbeidGjenopptatt: LocalDate? = null,
-    ventetid: Pair<LocalDate, LocalDate>? = null,
 ): SykepengesoknadDTO =
     SykepengesoknadDTO(
         id = "test-soknad",
@@ -282,15 +279,4 @@ private fun lagSøknad(
                         type = FravarstypeDTO.PERMISJON,
                     )
                 },
-        selvstendigNaringsdrivende =
-            ventetid?.let { (ventetidFom, ventetidTom) ->
-                SelvstendigNaringsdrivendeDTO(
-                    roller = emptyList(),
-                    ventetid =
-                        VentetidDTO(
-                            fom = ventetidFom,
-                            tom = ventetidTom,
-                        ),
-                )
-            },
     )

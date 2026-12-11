@@ -38,7 +38,6 @@ class InntektsmeldingBuilder(
     private var mottattDato: LocalDateTime = LocalDateTime.of(2025, 5, 5, 13, 58, 1),
     private var naerRelasjon: Boolean? = null,
     private var avsenderSystem: AvsenderSystem? = AvsenderSystem("NAV_NO", "1.0"),
-    private var inntektEndringAarsak: InntektEndringAarsak? = null,
     private var inntektEndringAarsaker: List<InntektEndringAarsak>? = null,
     private var arsakTilInnsending: ArsakTilInnsending = ArsakTilInnsending.Ny,
     private var mottaksKanal: MottaksKanal? = null,
@@ -114,8 +113,6 @@ class InntektsmeldingBuilder(
 
     fun medAvsenderSystem(system: AvsenderSystem?) = apply { this.avsenderSystem = system }
 
-    fun medInntektEndringAarsak(aarsak: InntektEndringAarsak?) = apply { this.inntektEndringAarsak = aarsak }
-
     fun medInntektEndringAarsaker(aarsaker: List<InntektEndringAarsak>?) = apply { this.inntektEndringAarsaker = aarsaker }
 
     fun medArsakTilInnsending(arsak: ArsakTilInnsending) = apply { this.arsakTilInnsending = arsak }
@@ -157,7 +154,6 @@ class InntektsmeldingBuilder(
             mottattDato = mottattDato,
             naerRelasjon = naerRelasjon,
             avsenderSystem = avsenderSystem,
-            inntektEndringAarsak = inntektEndringAarsak,
             inntektEndringAarsaker = inntektEndringAarsaker,
             arsakTilInnsending = arsakTilInnsending,
             mottaksKanal = mottaksKanal,

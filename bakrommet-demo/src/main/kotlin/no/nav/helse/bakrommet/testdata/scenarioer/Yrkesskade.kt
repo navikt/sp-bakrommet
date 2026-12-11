@@ -102,7 +102,6 @@ val yrkesskade =
                                                                 kriterieForVisningAvUndersporsmal = null,
                                                                 svar = emptyList(),
                                                                 undersporsmal = emptyList(),
-                                                                metadata = null,
                                                             ),
                                                             SporsmalDTO(
                                                                 id = "03e62102-421f-31e9-aadc-9a0baf879512",
@@ -115,7 +114,6 @@ val yrkesskade =
                                                                 kriterieForVisningAvUndersporsmal = null,
                                                                 svar = emptyList(),
                                                                 undersporsmal = emptyList(),
-                                                                metadata = null,
                                                             ),
                                                             SporsmalDTO(
                                                                 id = "753c1d45-9c47-3cbd-a958-babf7f068224",
@@ -128,7 +126,6 @@ val yrkesskade =
                                                                 kriterieForVisningAvUndersporsmal = null,
                                                                 svar = listOf(SvarDTO(verdi = "CHECKED")),
                                                                 undersporsmal = emptyList(),
-                                                                metadata = null,
                                                             ),
                                                             SporsmalDTO(
                                                                 id = "b73f9c25-c8de-35c3-a9bf-c08fffbf7de3",
@@ -141,13 +138,10 @@ val yrkesskade =
                                                                 kriterieForVisningAvUndersporsmal = null,
                                                                 svar = listOf(SvarDTO(verdi = "CHECKED")),
                                                                 undersporsmal = emptyList(),
-                                                                metadata = null,
                                                             ),
                                                         ),
-                                                    metadata = null,
                                                 ),
                                             ),
-                                        metadata = null,
                                     ),
                                 )
                             grad = 100
