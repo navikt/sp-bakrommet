@@ -1,7 +1,7 @@
 [versions]
 flyway = "13.13.0"
-shedlock = "7.11.0"
-sykepengerGradlePlugins = "20261202.0800"
+shedlock = "7.12.0"
+sykepengerGradlePlugins = "20261209.1504"
 
 [libraries]
 commons-codec = "commons-codec:commons-codec:1.23.0"
@@ -42,8 +42,8 @@ shedlock-core = { module = "net.javacrumbs.shedlock:shedlock-core", version.ref 
 shedlock-provider-jdbc = { module = "net.javacrumbs.shedlock:shedlock-provider-jdbc", version.ref = "shedlock" }
 slf4j-api = "org.slf4j:slf4j-api:2.0.20"
 spill-av-im-matching = "com.github.navikt.spill_av_im:matching:2026.10.09-09.43-e915f757"
-sykepenger-okonomi = "com.github.navikt.spleis:sykepenger-okonomi:2025.09.05-14.51-15db36a7"
-sykepengesoknad-kafka = "no.nav.helse.flex:sykepengesoknad-kafka:2026.10.28-17.30-e59ff951"
+sykepenger-okonomi = "com.github.navikt.spleis:sykepenger-okonomi:2026.11.29-13.10-1578e5d3"
+sykepengesoknad-kafka = "no.nav.helse.flex:sykepengesoknad-kafka:2026.11.27-12.34-49eaeeb9"
 testcontainers-postgresql = "org.testcontainers:testcontainers-postgresql:2.0.5"
 
 [bundles]
