@@ -24,3 +24,7 @@ updates:
       exclude:
         - "no.nav.sykepenger.*"
         - "com.github.navikt.tbd-libs:*"
+    ignore:
+      # Nyere versjoner avhenger av no.nav.helse:sykepenger-primitiver, som spleis ikke publiserer.
+      # Bakrommet har dessuten en egen kopi av sykepenger-primitiver i samme pakke.
+      - dependency-name: "com.github.navikt.spleis:sykepenger-okonomi"
