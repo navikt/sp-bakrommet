@@ -1,7 +1,6 @@
 package no.nav.helse.bakrommet.testdata
 
-import io.github.serpro69.kfaker.Faker
-import io.github.serpro69.kfaker.fakerConfig
+import net.datafaker.Faker
 import no.nav.helse.bakrommet.*
 import no.nav.helse.bakrommet.auth.AccessToken
 import no.nav.helse.bakrommet.auth.BrukerOgToken
@@ -26,12 +25,7 @@ suspend fun Services.opprettTestdata(testpersoner: List<Testperson>) {
                 pseudoId = testperson.pseudoId,
             )
             val seed = testperson.fnr.toLong()
-            val config =
-                fakerConfig {
-                    locale = "nb_NO"
-                    random = Random(seed)
-                }
-            val faker = Faker(config)
+            val faker = Faker(Locale.of("nb", "NO"), Random(seed))
 
             testperson.behandlinger.forEach { periode ->
                 // Konverter søknad-ID-ene til UUID-er
@@ -39,7 +33,7 @@ suspend fun Services.opprettTestdata(testpersoner: List<Testperson>) {
 
                 val nySaksbehandlingsperiode =
                     this.behandlingService.opprettNyBehandling(
-                        id = faker.random.nextUUID().somGyldigUUID(),
+                        id = faker.internet().uuidv4().somGyldigUUID(),
                         naturligIdent = NaturligIdent(testperson.fnr),
                         fom = periode.fom,
                         tom = periode.tom,

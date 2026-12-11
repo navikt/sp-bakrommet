@@ -5,6 +5,7 @@ sykepengerGradlePlugins = "20261209.1504"
 
 [libraries]
 commons-codec = "commons-codec:commons-codec:1.23.0"
+datafaker = "net.datafaker:datafaker:3.0.0"
 flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
 flyway-database-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
 hikaricp = "com.zaxxer:HikariCP:7.1.0"
@@ -16,7 +17,6 @@ jackson-datatype-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-dat
 jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin" }
 jsonassert = "org.skyscreamer:jsonassert:1.5.3"
 kafka-clients = { module = "org.apache.kafka:kafka-clients" }
-kotlin-faker = "io.github.serpro69:kotlin-faker:1.16.2"
 kotlinx-coroutines-core = "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0"
 kotliquery = "com.github.seratch:kotliquery:1.9.1"
 ktor-client-apache-jvm = { module = "io.ktor:ktor-client-apache-jvm" }

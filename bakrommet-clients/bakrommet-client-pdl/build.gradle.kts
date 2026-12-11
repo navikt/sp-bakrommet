@@ -8,5 +8,5 @@ dependencies {
 
     testFixturesImplementation(project(":bakrommet-clients:bakrommet-client-common"))
     testFixturesImplementation(testFixtures(project(":bakrommet-clients:bakrommet-client-common")))
-    testFixturesImplementation(libs.kotlin.faker)
+    testFixturesImplementation(libs.datafaker)
 }

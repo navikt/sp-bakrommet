@@ -1,11 +1,10 @@
 package no.nav.helse.bakrommet.ereg
 
-import io.github.serpro69.kfaker.Faker
-import io.github.serpro69.kfaker.fakerConfig
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.engine.mock.toByteArray
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
+import net.datafaker.Faker
 import no.nav.helse.bakrommet.client.common.ApplicationConfig
 import no.nav.helse.bakrommet.client.common.mockHttpClient
 import no.nav.helse.bakrommet.infrastruktur.provider.Organisasjon
@@ -49,13 +48,8 @@ object EregMock {
                         ?: if (!orgnummer.startsWith("1") && orgnummer.length == 9) {
                             // Generer navn med faker for orgnumre som ikke begynner på 1 og har 9 siffer
                             val seed = orgnummer.hashCode().toLong()
-                            val config =
-                                fakerConfig {
-                                    locale = "nb_NO"
-                                    random = Random(seed)
-                                }
-                            val faker = Faker(config)
-                            val generertNavn = faker.company.name()
+                            val faker = Faker(Locale.of("nb", "NO"), Random(seed))
+                            val generertNavn = faker.company().name()
                             Organisasjon(navn = generertNavn, orgnummer = orgnummer)
                         } else {
                             null

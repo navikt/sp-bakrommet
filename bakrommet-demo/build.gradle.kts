@@ -22,5 +22,5 @@ dependencies {
     implementation(testFixtures(project(":bakrommet-clients:bakrommet-client-sigrun")))
     implementation(testFixtures(project(":bakrommet-clients:bakrommet-client-pdl")))
 
-    implementation(libs.kotlin.faker)
+    implementation(libs.datafaker)
 }
