@@ -1,7 +1,7 @@
 [versions]
 flyway = "13.13.0"
 shedlock = "7.12.0"
-sykepengerGradlePlugins = "20261209.1504"
+sykepengerGradlePlugins = "20261213.0949"
 
 [libraries]
 commons-codec = "commons-codec:commons-codec:1.23.0"
@@ -60,6 +60,6 @@ ktor-server = [
 ]
 
 [plugins]
-sykepenger-deployable = { id = "no.nav.sykepenger.deployable", version.ref = "sykepengerGradlePlugins" }
-sykepenger-kotlin = { id = "no.nav.sykepenger.kotlin", version.ref = "sykepengerGradlePlugins" }
-sykepenger-root = { id = "no.nav.sykepenger.root", version.ref = "sykepengerGradlePlugins" }
+sykepenger-deployable = { id = "no.nav.sykepenger.gradle-plugins.deployable", version.ref = "sykepengerGradlePlugins" }
+sykepenger-kotlin = { id = "no.nav.sykepenger.gradle-plugins.kotlin", version.ref = "sykepengerGradlePlugins" }
+sykepenger-root = { id = "no.nav.sykepenger.gradle-plugins.root", version.ref = "sykepengerGradlePlugins" }

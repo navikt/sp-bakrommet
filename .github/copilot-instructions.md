@@ -1,4 +1,4 @@
-# Copilot Instructions for helse-bakrommet
+# Copilot Instructions for sp-bakrommet
 
 ## Repository Overview
 
@@ -7,8 +7,8 @@
 **Tech Stack**: Kotlin + Gradle multi-module project (24 modules, ~515 Kotlin files, ~199MB)
 - **Language**: Kotlin (version from the sykepenger Gradle plugins)
 - **Build Tool**: Gradle (version from the wrapper) with Kotlin DSL
-- **Runtime**: Java 25 (JVM toolchain from `no.nav.sykepenger.kotlin`)
-- **Web Framework**: Ktor (BOM from `no.nav.sykepenger.kotlin`)
+- **Runtime**: Java 25 (JVM toolchain from `no.nav.sykepenger.gradle-plugins.kotlin`)
+- **Web Framework**: Ktor (BOM from `no.nav.sykepenger.gradle-plugins.kotlin`)
 - **Database**: PostgreSQL with Flyway migrations
 - **Testing**: JUnit 5, Testcontainers
 - **Linting**: ktlint via the sykepenger Gradle plugins (`check` runs `ktlintFormat`)
@@ -48,7 +48,7 @@
 
 ### Module Organization
 ```
-helse-bakrommet/
+sp-bakrommet/
 ├── bakrommet-api/              # API routes and HTTP layer
 ├── bakrommet-api-dto/          # API data transfer objects
 ├── bakrommet-bootstrap/        # Main application entry point (App.kt)
@@ -60,7 +60,6 @@ helse-bakrommet/
 │   ├── bakrommet-client-pdl/
 │   ├── bakrommet-client-sigrun/
 │   └── bakrommet-client-sykepengesoknad/
-├── bakrommet-demo/             # Demo application with in-memory storage (the only deployed image)
 ├── bakrommet-e2e-tests/        # End-to-end integration tests
 ├── bakrommet-kafka-dto/        # Kafka message DTOs
 ├── bakrommet-services/         # Business logic and database layer
@@ -69,16 +68,17 @@ helse-bakrommet/
 ├── sykepenger-primitiver/      # Time/date/period primitives
 ├── sykepenger-primitiver-dto/  # Primitives DTOs
 ├── sykepenger-utbetaling/      # Payment logic (imported)
-└── sykepenger-utbetaling-dto/  # Payment DTOs
+├── sykepenger-utbetaling-dto/  # Payment DTOs
+└── sp-bakrommet/               # Demo application with in-memory storage (the only deployed image)
 ```
 
 ### Key Files
 - **Main Entry Point**: `bakrommet-bootstrap/src/main/kotlin/no/nav/helse/bakrommet/App.kt`
-- **Demo Entry Point**: `bakrommet-demo/src/main/kotlin/no/nav/helse/bakrommet/StartDemoApp.kt`
-- **Root Build**: `build.gradle.kts` (applies `no.nav.sykepenger.root`; shared Kotlin/ktlint/test config comes from the sykepenger Gradle plugins)
+- **Demo Entry Point**: `sp-bakrommet/src/main/kotlin/no/nav/helse/bakrommet/StartDemoApp.kt`
+- **Root Build**: `build.gradle.kts` (applies `no.nav.sykepenger.gradle-plugins.root`; shared Kotlin/ktlint/test config comes from the sykepenger Gradle plugins)
 - **Dependencies**: `gradle/libs.versions.toml` (version catalog)
 - **Database Migrations**: `bakrommet-services/src/main/resources/db/migration/`
-- **Image**: `bakrommet-demo` is built with jib (`no.nav.sykepenger.deployable`) as `sp-bakrommet`
+- **Image**: `sp-bakrommet` (the demo app) is built with jib (`no.nav.sykepenger.gradle-plugins.deployable`), and the image gets the same name
 - **Nais manifest**: `.nais/sp-bakrommet.yaml` (dev-gcp only)
 
 ## Common Issues & Workarounds
@@ -103,7 +103,7 @@ helse-bakrommet/
 
 ## Testing
 
-- **Framework**: JUnit (BOM from `no.nav.sykepenger.kotlin`)
+- **Framework**: JUnit (BOM from `no.nav.sykepenger.gradle-plugins.kotlin`)
 - **Database Tests**: Use Testcontainers with PostgreSQL
 - **Auth Mocking**: mock-oauth2-server
 - **HTTP Testing**: Ktor server test host
@@ -112,10 +112,10 @@ helse-bakrommet/
 
 ## Important Conventions
 
-1. **Always build with Java 25** - The toolchain comes from `no.nav.sykepenger.kotlin`
+1. **Always build with Java 25** - The toolchain comes from `no.nav.sykepenger.gradle-plugins.kotlin`
 2. **Use Gradle wrapper** - Always use `./gradlew`, never system Gradle
 3. **Run ktlintFormat before committing** - Keeps code style consistent
-4. **Sykepenger Gradle plugins** - Each module applies `no.nav.sykepenger.kotlin` (or `.deployable` for `bakrommet-demo`)
+4. **Sykepenger Gradle plugins** - Each module applies `no.nav.sykepenger.gradle-plugins.kotlin` (or `.deployable` for `sp-bakrommet`)
 5. **Version catalog** - Add dependencies to `gradle/libs.versions.toml`
 6. **Test fixtures pattern** - Many modules expose test utilities via testFixtures source set
 7. **Multi-module dependencies** - Check `settings.gradle.kts` for module structure before adding cross-module dependencies

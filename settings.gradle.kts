@@ -1,7 +1,7 @@
-rootProject.name = "helse-bakrommet"
+rootProject.name = "sp-bakrommet-parent"
 include(
     "bakrommet-domain",
-    "bakrommet-demo",
+    "sp-bakrommet",
     "bakrommet-services",
     "bakrommet-kafka",
     "bakrommet-api",

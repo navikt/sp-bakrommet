@@ -1,7 +1,7 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Start demo app" type="KtorApplicationConfigurationType" factoryName="Ktor">
     <option name="MAIN_CLASS_NAME" value="no.nav.helse.bakrommet.StartDemoAppKt" />
-    <module name="helse-bakrommet.bakrommet-demo.main" />
+    <module name="sp-bakrommet-parent.sp-bakrommet.main" />
     <extension name="coverage">
       <pattern>
         <option name="PATTERN" value="no.nav.helse.bakrommet.*" />

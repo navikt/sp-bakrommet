@@ -1,5 +1,5 @@
 # Bakrommet
-[![Bygg og deploy bakrommet-demo](https://github.com/navikt/sp-bakrommet/actions/workflows/main-bakrommet-demo.yml/badge.svg)](https://github.com/navikt/sp-bakrommet/actions/workflows/main-bakrommet-demo.yml)
+[![Bygg og deploy sp-bakrommet](https://github.com/navikt/sp-bakrommet/actions/workflows/main-sp-bakrommet.yml/badge.svg)](https://github.com/navikt/sp-bakrommet/actions/workflows/main-sp-bakrommet.yml)
 
 ## Beskrivelse
 
@@ -19,7 +19,7 @@ Backend for frontenden [Spillerom](https://github.com/navikt/sp-spillerom). Appe
 
 | Modul | Hva den gjør |
 |---|---|
-| `bakrommet-demo` | Demoversjonen som deployes, med testdata og falske integrasjoner |
+| `sp-bakrommet` | Demoversjonen som deployes, med testdata og falske integrasjoner |
 | `bakrommet-bootstrap` | Oppstart av appen med ekte database, klienter og Kafka |
 | `bakrommet-api`, `bakrommet-api-dto` | HTTP-API-et Spillerom bruker |
 | `bakrommet-services` | Tjenestelaget mellom API og domene |
