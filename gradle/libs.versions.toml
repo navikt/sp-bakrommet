@@ -36,7 +36,7 @@ ktor-server-test-host = { module = "io.ktor:ktor-server-test-host" }
 logback-classic = { module = "ch.qos.logback:logback-classic" }
 logstash-logback-encoder = "net.logstash.logback:logstash-logback-encoder:9.0"
 micrometer-registry-prometheus = { module = "io.micrometer:micrometer-registry-prometheus" }
-mock-oauth2-server = "no.nav.security:mock-oauth2-server:8.0.0"
+mock-oauth2-server = "no.nav.security:mock-oauth2-server:8.0.1"
 postgresql = "org.postgresql:postgresql:42.7.15"
 shedlock-core = { module = "net.javacrumbs.shedlock:shedlock-core", version.ref = "shedlock" }
 shedlock-provider-jdbc = { module = "net.javacrumbs.shedlock:shedlock-provider-jdbc", version.ref = "shedlock" }
